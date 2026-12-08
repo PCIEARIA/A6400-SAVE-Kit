@@ -1,0 +1,21 @@
+# Never commit personal eMMC dumps, Sony firmware, or local environments
+*.img
+*.dump
+*.ltt
+*.so
+*.elf
+*.tar
+*.zip
+*.log
+/backups/
+nflasha*.bin
+!vendor/toolkit_fastboot/prebuilt/stage1.bin
+!vendor/toolkit_fastboot/prebuilt/stage2-flash.bin
+
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+._*
+vendor/toolkit_fastboot/pico/logs/

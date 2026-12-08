@@ -1,0 +1,3 @@
+07a804d95ea4e4c55a74404b329c29c3d31882ee4561574ede14bfe8831ee0dc  zve10_pico_od_reset.ino.uf2
+8573b5d1a1e18b0b71269d3f163f9fec56ecbbd9544693a5b73687968bab9f19  vendor/toolkit_fastboot/prebuilt/stage1.bin
+902ed1050f49c84e024f83045ccd512592da66d3c2f5b93578db6f38572fff56  vendor/toolkit_fastboot/prebuilt/stage2-flash.bin
