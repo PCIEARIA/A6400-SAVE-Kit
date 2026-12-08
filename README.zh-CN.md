@@ -54,6 +54,10 @@
    - Multi 15-pin 背面 **`2` 号（`GND`）** ↔ Pico **`Pin 38 (GND)`**
    - Multi 15-pin 背面 **`7` 号（`BOOT_IN`）** ↔ Pico **`Pin 34 (GP28_A2)`**
    - 拔掉相机电池确认 `2` 号对 **Multi 金属外壳** 为 `0 Ω`、`7` 号对 `2` 号为高阻（避开 `5` 号 `~50 Ω` 电源脚）。
+
+| Multi 15-pin 实物焊接（仅焊 `2` 与 `7`） | Pico H 背面接线（红 `GND` Pin 38 · 蓝 `GP28_A2` Pin 34） |
+| :---: | :---: |
+| <img src="docs/images/multi-15pin-solder-2-7.jpg" alt="Multi 15-pin 焊盘 2 与 7 实物焊接" width="380"> | <img src="docs/images/pico-h-wiring-gnd-gp28.jpg" alt="Pico H 背面 GND 与 GP28_A2 接线" width="380"> |
 3. **45 秒换线 ＋ 5 秒静待进 Fastboot**（Linux 示例）：
    ```bash
    sudo apt-get install -y fastboot python3-serial python3-usb libusb-1.0-0

@@ -11,10 +11,20 @@
 
 ## 2. 極簡 2 線對應表（其餘所有腳一律懸空）
 
+![Sony Multi 15-pin 兩面腳位對照圖](images/multi-15pin-pinout.png)
+
+| Multi 15-pin 背面（`9 8 7 6 5 4 3 2`） | Multi 15-pin 正面（`1 A5 A4 A3 A2 A1 10`） |
+| :---: | :---: |
+| <img src="images/multi-15pin-side-2-9.jpg" alt="Multi 15-pin 2-9 面" width="400"> | <img src="images/multi-15pin-side-a1-a5.jpg" alt="Multi 15-pin A1-A5 面" width="400"> |
+
 | Multi 15-pin 小板（印 `9..2` 面） | 建議標記 | Pico H 背面絲印（USB 口朝上，左側排針由上往下） | 功能 |
 | --- | --- | --- | --- |
 | **`2` 號焊盤**（端邊） | 紅熱縮管 / 黑記號 | **Pin 38 (`GND`)**（第 3 針，`VSYS` 下方、`3V3_EN` 旁） | 共地 `GND` |
 | **`7` 號焊盤**（`9 → 8 → 7` 第 3 格） | 藍熱縮管 | **Pin 34 (`GP28_A2`)**（第 7 針，`ADC_VREF` 與 `AGND` 之間） | `BOOT_IN / UART_RX`（開漏） |
+
+| 實物微距：僅焊 `2` 號與 `7` 號（確保無連錫） | 實物接線：Pico H 紅=`GND` / 藍=`GP28_A2`（中間隔 3 針） |
+| :---: | :---: |
+| <img src="images/multi-15pin-solder-2-7.jpg" alt="Multi 15-pin 實物焊接" width="380"> | <img src="images/pico-h-wiring-gnd-gp28.jpg" alt="Pico H 實物接線" width="380"> |
 
 - **絕不連接**：`GP27`、`GP29`、`3V3`、`VSYS`、`VBUS`、`AGND` 全部懸空。
 - **焊接防呆**：`2` 號別連錫到 `3` 號、`7` 號別連錫到 `6` / `8` 號；`5` 號與 `9` 號為低阻電源腳（`~50 Ω`），絕對不可沾錫。

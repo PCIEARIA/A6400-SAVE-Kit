@@ -59,6 +59,10 @@
    - Multi 15-pin **Pad `2` (`GND`)** ↔ Pico **Pin 38 (`GND`)**
    - Multi 15-pin **Pad `7` (`BOOT_IN`)** ↔ Pico **Pin 34 (`GP28_A2`)**
    - With camera battery **removed**, verify Pad `2` ↔ Multi plug metal shell is `0 Ω` and Pad `7` ↔ Pad `2` is high-Z (never `~50 Ω`).
+
+| Multi 15-pin Solder Macro (Pads `2` & `7` only) | Pico H Back Pinout (Red `GND` Pin 38 · Blue `GP28_A2` Pin 34) |
+| :---: | :---: |
+| <img src="docs/images/multi-15pin-solder-2-7.jpg" alt="Multi 15-pin pads 2 and 7 soldered" width="380"> | <img src="docs/images/pico-h-wiring-gnd-gp28.jpg" alt="Pico H Pin 38 GND and Pin 34 GP28_A2 wiring" width="380"> |
 3. **Enter `ZVE10-fastboot` (A6400 45 s + 5 s Timing)**:
    ```bash
    sudo apt-get install -y fastboot python3-serial python3-usb libusb-1.0-0

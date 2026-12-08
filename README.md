@@ -76,6 +76,10 @@
 - **小板 `7` 號焊盤（`BOOT_IN`）** ↔ **Pico `Pin 34 (GP28_A2)`**
 - **⚠️ 嚴禁接錯**：上機前務必**拔掉相機電池**，用萬用表確認 `2` 號對 **Multi 插頭金屬外殼** 為 `0 Ω` 長響、`7` 號對 `2` 號為高阻（`kΩ`～`MΩ` 級），徹底避開 `5` 號（`~50 Ω` 電源腳 `MULTI_DC`）！
 
+| Multi 15-pin 實物焊接（僅焊 `2` 與 `7`） | Pico H 背面接線（紅 `GND` Pin 38 · 藍 `GP28_A2` Pin 34） |
+| :---: | :---: |
+| <img src="docs/images/multi-15pin-solder-2-7.jpg" alt="Multi 15-pin 焊盤 2 與 7 實物焊接微距照" width="380"> | <img src="docs/images/pico-h-wiring-gnd-gp28.jpg" alt="Raspberry Pi Pico H 背面 Pin 38 GND 與 Pin 34 GP28_A2 實物接線" width="380"> |
+
 ### 第 3 步：發波注入 ＋ 45 秒換線 ＋ 5 秒靜待
 1. 在 Linux（如樹莓派 / Orange Pi）裝一次依賴：
    ```bash
