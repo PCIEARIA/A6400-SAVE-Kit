@@ -77,4 +77,8 @@
    python3 tools/inspect_nflasha10.py nflasha10_stock.bin
    ```
 
+## 特别致谢
+
+- **特别致谢 Alex Scapillati**（[`zv-e10-toolkit#6`](https://github.com/dino2048/zv-e10-toolkit/issues/6)）：感谢他慷慨分享 **Sony ILCE-6100** 实机救砖的完整工作台笔记与实拍——包括 **极简 2 线开漏 Raspberry Pi Pico（`GP28` Pin 34 + `GND` Pin 38）** 接法、Multi 15-pin 小板 `1–10` 焊盘反序提醒（`2 = GND`、`7 = BOOT_IN`、严禁触碰 `1 = XPWR_ON`）、`A1–A5` 接触不可靠改换标准 Micro-USB 数据线的实战建议、拔插 Micro-USB 等 2 秒触发 `VBUS` 枚举技巧，以及 `nflasha5`（`WBI1`）块布局与 `/usr/sdmnt` 的宝贵排雷经验。
+
 详细接线、A6400 专属避坑与上游 MIT 致谢见 [`docs/HARDWARE_WIRING.md`](docs/HARDWARE_WIRING.md)、[`docs/A6400_PITFALLS.md`](docs/A6400_PITFALLS.md) 与 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。

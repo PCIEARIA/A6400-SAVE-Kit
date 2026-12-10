@@ -120,5 +120,6 @@ python3 tools/inspect_nflasha10.py nflasha10_stock.bin
 ## 致謝與授權
 
 - 本專案底層 BootROM Fastboot 引擎（`vendor/toolkit_fastboot/`）源自 [`dino2048/zv-e10-toolkit`](https://github.com/dino2048/zv-e10-toolkit)（MIT）並參考 [`nolan2628/ZVE10-Astra-Public`](https://github.com/nolan2628/ZVE10-Astra-Public)（MIT），詳見 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+- **特別致謝 Alex Scapillati**（[`zv-e10-toolkit#6`](https://github.com/dino2048/zv-e10-toolkit/issues/6)）：感謝他無私分享其 **Sony ILCE-6100** 實機救磚的完整工作台筆記與接線實拍——包含 **極簡 2 線開漏 Raspberry Pi Pico（`GP28` Pin 34 + `GND` Pin 38）** 方案、Multi 15-pin 轉接板 `1–10` 焊盤反序（`2 = GND`、`7 = BOOT_IN`、避開 `1 = XPWR_ON`）、`A1–A5` 凹槽接觸不良因而改用 Micro-USB 換線的關鍵建議、相機端拔插 Micro-USB 等 2 秒觸發 `VBUS` 枚舉技巧、`stage1.bin` / `stage2-flash.bin` 開箱直通驗證，以及 `nflasha5`（`WBI1`）與 `/usr/sdmnt` 磁區對齊的寶貴經驗，直接奠定了本工具組的 2 線硬體設計。
 - 感謝社群前輩於真機 A6400 救磚過程中驗證出 45 秒 VBUS 繞過、5 秒 Bulk 靜待與 FAT12 8.3 `ld.so.preloa` 等關鍵細節。
 - 本專案以 **MIT License** 開源（見 [`LICENSE`](LICENSE)）。

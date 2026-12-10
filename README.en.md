@@ -82,4 +82,8 @@
    python3 tools/inspect_nflasha10.py nflasha10_stock.bin
    ```
 
+## Acknowledgements
+
+- **Special thanks to Alex Scapillati** ([`zv-e10-toolkit#6`](https://github.com/dino2048/zv-e10-toolkit/issues/6)) for generously sharing his complete **Sony ILCE-6100** bench unbrick notes and wiring photos—including the clean **2-wire open-drain Raspberry Pi Pico (`GP28` Pin 34 + `GND` Pin 38)** setup, the reversed `1–10` Multi breakout silkscreen numbering (`Pad 2 = GND`, `Pad 7 = BOOT_IN`, never touch `Pad 1 = XPWR_ON`), the `A1–A5` recessed USB contact caveat favoring a standard Micro-USB cable swap, the 2-second camera-end Micro-USB replug `VBUS` trick, out-of-the-box `stage1.bin` / `stage2-flash.bin` verification, and the critical `nflasha5` (`WBI1`) / `/usr/sdmnt` block-layout lesson.
+
 See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for upstream MIT attributions (`dino2048/zv-e10-toolkit`, `nolan2628/ZVE10-Astra-Public`).
