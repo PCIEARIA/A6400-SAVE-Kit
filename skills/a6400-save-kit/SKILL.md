@@ -33,6 +33,15 @@ description: Safely guide a Sony ILCE-6400 / ILCE-6600 / ILCE-6100 (CXD90045) ow
 
 ---
 
+## Step 0 — Zero-Write Preflight Check (DO NOT Connect Camera Yet)
+
+```bash
+python3 tools/preflight_check.py
+```
+Require `PREFLIGHT_OK` (confirms Python packages, `libusb` backend, and exact SHA-256 of `zve10_pico_od_reset.ino.uf2`, `stage1.bin`, and `stage2-flash.bin`). See `docs/RECOVERY_RUNBOOK.md` for brick severity triage & LED blink codes, `docs/ARCHITECTURE.md` for partition/FAT12 internals, and `docs/CASE_STUDIES.md` for real A6400/A6600/A6100 recoveries.
+
+---
+
 ## Step 1 — Flash & Self-Check Pico (DO NOT Connect to Camera Yet)
 
 1. Hold **BOOTSEL** on Raspberry Pi Pico (RP2040), plug into USB, copy `firmware/zve10_pico_od_reset.ino.uf2` (SHA-256 `07a804d9...`) to `RPI-RP2`.

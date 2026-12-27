@@ -1,21 +1,19 @@
-# Never commit personal eMMC dumps, Sony firmware, or local environments
-*.img
-*.dump
-*.ltt
-*.so
-*.elf
-*.tar
-*.zip
-*.log
-/backups/
-nflasha*.bin
-!vendor/toolkit_fastboot/prebuilt/stage1.bin
-!vendor/toolkit_fastboot/prebuilt/stage2-flash.bin
-
+# Never commit Python bytecode or virtualenvs
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
 venv/
+
+# Never commit Sony camera eMMC dumps, sparse patches, or rescue logs
+*.bin
+*.img
+*.simg
+*.log
+*.sha256
+*.verify_read2
 .DS_Store
-._*
-vendor/toolkit_fastboot/pico/logs/
+
+# Keep repository-shipped open-source artifacts tracked
+!firmware/SHA256SUMS.txt
+!vendor/toolkit_fastboot/prebuilt/stage1.bin
+!vendor/toolkit_fastboot/prebuilt/stage2-flash.bin
