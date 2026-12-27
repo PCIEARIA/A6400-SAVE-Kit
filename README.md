@@ -5,7 +5,7 @@
 ### Sony α6400 / α6600 / α6100（CXD90045）免拆機 BootROM Fastboot 救磚與 `nflasha10` 備份工具組
 
 <p>
-  <img src="https://img.shields.io/static/v1?label=Target&message=ILCE-6400%20%C2%B7%206600%20%C2%B7%206100%20(CXD90045)&color=0ea5e9&style=flat-square" alt="Target" />
+  <img src="https://img.shields.io/badge/Target-ILCE--6400%20%2F%206600%20%2F%206100%20(CXD90045)-0ea5e9?style=flat-square" alt="Target" />
   <img src="https://img.shields.io/badge/Hardware-RP2040%20Pico%20%2B%20Multi%2015--pin%20(2--Wire)-10b981?style=flat-square" alt="Hardware" />
   <img src="https://img.shields.io/badge/Verified-A6400%20%26%20A6600%20Unbrick%208.25%20MB%2Fs-f97316?style=flat-square" alt="Verified" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6366f1?style=flat-square" alt="MIT License" /></a>
