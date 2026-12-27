@@ -95,6 +95,10 @@ flowchart LR
 | :---: | :---: |
 | <img src="docs/images/multi-15pin-solder-2-7.jpg" alt="Multi 15-pin pads 2 and 7 soldered" width="380"> | <img src="docs/images/pico-h-wiring-gnd-gp28.jpg" alt="Pico H Pin 38 GND and Pin 34 GP28_A2 wiring" width="380"> |
 
+| Purple Single-Row Board — Front Photo (`1–10, A1–A5`) | Purple Single-Row Board — Back Photo (`A1–A5` Traces) |
+| :---: | :---: |
+| <img src="docs/images/multi-15pin-purple-front.jpg" alt="Purple single-row Sony Multi 15-pin board front photo (1-10, A1-A5)" width="380"> | <img src="docs/images/multi-15pin-purple-back.jpg" alt="Purple single-row Sony Multi 15-pin board back photo (A1-A5 traces)" width="380"> |
+
 | Purple Single-Row Header Board Wiring (`A5-GND` + Pin `7` · Verified on A6600 / A6400) |
 | :---: |
 | <img src="docs/images/multi-15pin-purple-wiring.png" alt="Purple single-row Sony Multi 15-pin 2-wire open-drain wiring diagram (A5-GND to Pico Pin 38 and Pin 7 to Pico Pin 34)" width="780"> |

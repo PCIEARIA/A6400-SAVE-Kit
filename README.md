@@ -117,6 +117,10 @@ python3 tools/preflight_check.py
 | :---: | :---: |
 | <img src="docs/images/multi-15pin-solder-2-7.jpg" alt="Multi 15-pin 焊盤 2 與 7 實物焊接微距照" width="380"> | <img src="docs/images/pico-h-wiring-gnd-gp28.jpg" alt="Raspberry Pi Pico H 背面 Pin 38 GND 與 Pin 34 GP28_A2 實物接線" width="380"> |
 
+| 紫色單排排針板實物正面（正序 `1–10, A1–A5`） | 紫色單排排針板實物背面（`A1–A5` 走線） |
+| :---: | :---: |
+| <img src="docs/images/multi-15pin-purple-front.jpg" alt="Sony Multi 15-pin 紫色單排排針板實物正面（1-10 與 A1-A5）" width="380"> | <img src="docs/images/multi-15pin-purple-back.jpg" alt="Sony Multi 15-pin 紫色單排排針板實物背面（A1-A5 走線）" width="380"> |
+
 | 紫色單排排針板接線圖（`A5-GND` + `7 號` · A6600 / A6400 實機驗證） |
 | :---: |
 | <img src="docs/images/multi-15pin-purple-wiring.png" alt="Sony Multi 15-pin 紫色單排排針板 2 線開漏接線圖（A5-GND 與 7 號接 Pico Pin 38 與 Pin 34）" width="780"> |

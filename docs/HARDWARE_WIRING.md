@@ -36,6 +36,10 @@
 | :---: | :---: |
 | <img src="images/multi-15pin-solder-2-7.jpg" alt="Multi 15-pin 實物焊接" width="380"> | <img src="images/pico-h-wiring-gnd-gp28.jpg" alt="Pico H 實物接線" width="380"> |
 
+| 紫板實物正面（正序 `1–10, A1–A5`，標註 `A5 Gnd`） | 紫板實物背面（`A1–A5` 走線） |
+| :---: | :---: |
+| <img src="images/multi-15pin-purple-front.jpg" alt="紫色單排 Multi 15-pin 小板實物正面" width="380"> | <img src="images/multi-15pin-purple-back.jpg" alt="紫色單排 Multi 15-pin 小板實物背面" width="380"> |
+
 | 紫色單排排針測試板接線圖（`A5-GND` + `7 號` · A6600 / A6400 實機驗證） |
 | :---: |
 | <img src="images/multi-15pin-purple-wiring.png" alt="Sony Multi 15-pin 紫色單排排針板 2 線開漏接線圖" width="780"> |

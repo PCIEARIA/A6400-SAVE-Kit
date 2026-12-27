@@ -90,6 +90,10 @@ flowchart LR
 | :---: | :---: |
 | <img src="docs/images/multi-15pin-solder-2-7.jpg" alt="Multi 15-pin 焊盘 2 与 7 实物焊接" width="380"> | <img src="docs/images/pico-h-wiring-gnd-gp28.jpg" alt="Pico H 背面 GND 与 GP28_A2 接线" width="380"> |
 
+| 紫色单排排针板实物正面（正序 `1–10, A1–A5`） | 紫色单排排针板实物背面（`A1–A5` 走线） |
+| :---: | :---: |
+| <img src="docs/images/multi-15pin-purple-front.jpg" alt="Sony Multi 15-pin 紫色单排排针板实物正面（1-10 与 A1-A5）" width="380"> | <img src="docs/images/multi-15pin-purple-back.jpg" alt="Sony Multi 15-pin 紫色单排排针板实物背面（A1-A5 走线）" width="380"> |
+
 | 紫色单排排针板接线图（`A5-GND` + `7 号` · A6600 / A6400 实机验证） |
 | :---: |
 | <img src="docs/images/multi-15pin-purple-wiring.png" alt="Sony Multi 15-pin 紫色单排排针板 2 线开漏接线图（A5-GND 与 7 号接 Pico Pin 38 与 Pin 34）" width="780"> |
