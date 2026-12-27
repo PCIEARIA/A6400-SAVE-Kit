@@ -74,7 +74,7 @@ Before connecting to Pico, **remove camera battery**, plug Multi breakout into c
 
 ## Step 3 — Enter `ZVE10-fastboot` (A6400 / A6600 45s + 5s Golden Timing)
 
-- **Windows tip**: Open **Zadig** as Administrator *before* injecting so you don't lose the ~4-minute `stage1` window while installing **WinUSB** on `18D1:4EE0` (NEVER select Pico `2E8A:000A`!). Note that `bootstrap.py --usb-only`, `tools/fetch_partition.py`, and `tools/patch_nflasha10_preload.py` all use pure `pyusb` and do **not** require `fastboot.exe`.
+- **Windows CRITICAL (Manual Zadig Required)**: After entering Fastboot and swapping to Micro-USB, **`pyusb` will NOT enumerate `18D1:4EE0` on Windows until the user manually opens Zadig as Administrator** (`Options -> List All Devices` -> select **`18D1:4EE0` / `ZVE10-fastboot`** — NEVER select Pico `2E8A:000A`! — and install **`WinUSB`**). Instruct the user to open Zadig *before* injecting so the ~4-minute `stage1` window is not wasted (elevated Zadig windows cannot be clicked by AI desktop automation). Once WinUSB is installed, `bootstrap.py --usb-only`, `tools/fetch_partition.py`, and `tools/patch_nflasha10_preload.py` all run via pure `pyusb` with **no `fastboot.exe`** needed.
 
 1. Insert battery into A6400, keep power switch **OFF**, plug in Multi 15-pin cable, connect Pico to Linux/Windows host.
 2. Start BootROM wave (`--no-reset`):

@@ -132,8 +132,12 @@ python3 tools/preflight_check.py
    ```
 3. 看到 `group 1` → **立刻撥相機開關 `ON`**。
 4. 看到相機紅燈 **每 2 秒慢閃一次** → **保持小板插著、盯錶數滿 45 秒**（絕不要提前拔！詳見 [`docs/A6400_PITFALLS.md`](docs/A6400_PITFALLS.md)）。
-5. 滿 45 秒 → 拔小板 → 換插確定能傳資料的 Micro-USB 線連電腦（若 5 秒無反應，將相機端拔下等 2 秒重插）。Windows 首次在 Zadig 將 **`18D1:4EE0`** 裝上 **`WinUSB`**（切忌誤選 Pico `2E8A:000A`）。
-6. 看到 `18d1:4ee0` 後 **靜等 5 秒**，立刻載入 `stage2` 保活（解除 4 分鐘自動復位）：
+5. 滿 45 秒 → 拔小板 → 換插確定能傳資料的 Micro-USB 線連電腦（若 5 秒無反應，將相機端拔下等 2 秒重插）。
+6. **Windows 用戶關鍵步驟（必看）**：
+   > [!IMPORTANT]
+   > **進入 Fastboot 後務必「手動」打開 [Zadig](https://zadig.akeo.ie/)（以系統管理員身分執行）完成相機連接與 WinUSB 綁定，否則 Windows／Python（`pyusb`）無法枚舉出 `18D1:4EE0`！**
+   > 建議在發波前就先手動打開 Zadig 待命：滿 45 秒換線後，在 Zadig 勾選 `Options → List All Devices` → 下拉選單手動選取 **`18D1:4EE0`（`ZVE10-fastboot`）**（**切忌誤選 Pico `2E8A:000A`！**）→ 驅動選 **`WinUSB`** → 點 `Install Driver`（或 `Replace Driver`）。由於 Zadig 屬管理員權限視窗，AI 代理無法代點，必須由你手動操作；一旦裝好即永久生效。
+7. 看到 `18d1:4ee0` 並綁好驅動後 **靜等 5 秒**，立刻載入 `stage2` 保活（解除 4 分鐘自動復位）：
    ```bash
    sudo python3 vendor/toolkit_fastboot/host/bootstrap.py \
      --file vendor/toolkit_fastboot/prebuilt/stage2-flash.bin --usb-only

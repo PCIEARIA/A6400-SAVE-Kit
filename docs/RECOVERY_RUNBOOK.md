@@ -81,7 +81,9 @@ python3 tools/preflight_check.py
 3. 終端印出 `group 1` → **立刻撥相機開關 `ON`**。
 4. 看到相機紅燈 **每 2 秒慢閃一次** → **保持小板插著、盯時鐘數滿 45 秒**。
 5. 滿 45 秒 → 拔掉小板 → 插上 Micro-USB 資料線（若 5 秒內無枚舉，把**相機端** Micro-USB 拔下等 2 秒再插回一次）。
-6. **Windows 首次必做**：在已打開的 Zadig 點 `Options → List All Devices` → 選取 **`18D1:4EE0`（`ZVE10-fastboot`）**（**嚴禁誤選 Pico `2E8A:000A`！**）→ 目標驅動選 **`WinUSB`** → 點 `Install Driver`。
+6. **Windows 必須「手動打開 Zadig」建立 Fastboot 連接（否則無法枚舉！）**：
+   > [!IMPORTANT]
+   > 在 Windows 上，相機剛進入 Fastboot 換插 Micro-USB 後，若沒透過 Zadig 綁定驅動，命令列與 `pyusb` **會完全掃不到 `18D1:4EE0`**！請**務必手動以系統管理員打開 Zadig**（AI 無法操作管理員權限視窗）→ 點 `Options → List All Devices` → 下拉框選取 **`18D1:4EE0`（`ZVE10-fastboot`）**（**嚴禁誤選 Pico `2E8A:000A`！**）→ 目標驅動選 **`WinUSB`** → 點 `Install Driver` / `Replace Driver`。一旦出現 `Driver Installation: SUCCESS` 即永久保留，之後 `pyusb` 立刻就能枚舉到相機。
 7. 看到 `18d1:4ee0` 枚舉後 **靜等 5 秒**，立刻載入 `stage2` 開啟長會話保活（解除 4 分鐘自動重啟）：
    ```bash
    sudo python3 vendor/toolkit_fastboot/host/bootstrap.py \

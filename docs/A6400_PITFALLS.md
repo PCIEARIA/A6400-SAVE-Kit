@@ -32,9 +32,10 @@
 - 不同批次 MULTI 15-pin 小板走線差異極大：市售**紫色單排排針測試板（正序 `1..10, A1..A5`）**的 `Pad 2` 在 A6600 實測連續 7 輪全無法喚起 `stage1`，改接板載標註的 **`A5-GND` ＋ `7 號`** 後連兩輪一發入魂進入紅燈每 2 秒慢閃。
 - Pico 固件唯讀命令 `0x0a` 雖可用於檢測線纜通斷與 50 Hz 懸空干擾，但 **Pico 3.3 V GPIO 無法可靠判別相機端弱 1.8 V 上拉電平**，切勿單憑 `0x0a` 讀數猜測「紫板反序」而亂改去碰電源腳；最終一律以萬用表通斷＋實際開漏發波紅燈慢閃為準。
 
-## 坑 8：Windows 免 `fastboot.exe` 與先開 Zadig 待命
-- 即使 Windows 沒裝 `fastboot.exe` / `adb`，只要用 **Zadig（管理員）** 為 `18D1:4EE0 (ZVE10-fastboot)` 裝好 **WinUSB**（切忌誤選 Pico `2E8A:000A`），`bootstrap.py --usb-only`、`tools/fetch_partition.py` 與 `tools/patch_nflasha10_preload.py` 全程皆走純 `pyusb`，免裝外部 fastboot CLI。
-- 因 `stage1` 約 4 分鐘自動復位，建議**發波前先以管理員打開 Zadig 待命**，滿 45 秒換線枚舉後立即安裝 WinUSB；驅動一經裝妥會永久留存。
+## 坑 8：Windows 必須「手動打開 Zadig」連接 Fastboot（否則無法枚舉）＋ 免裝 `fastboot.exe`
+- **為什麼 Windows 掃不到相機？** 實機常見：相機紅燈明明已每 2 秒慢閃、也滿 45 秒換好 Micro-USB，但 `pyusb`／終端仍回報「找不到 `18D1:4EE0`」。這是因為未綁定 `WinUSB` 前，Windows 不會把 `18D1:4EE0` 暴露給 `libusb`/`pyusb`！
+- **正解**：務必**手動以系統管理員打開 [Zadig](https://zadig.akeo.ie/)**（建議發波前就先開好待命，且 UAC 管理員視窗 AI 無法代點）→ 勾選 `Options → List All Devices` → 在下拉清單裡看到 **`18D1:4EE0 (ZVE10-fastboot)`**（**切忌誤選 Pico `2E8A:000A`！**）→ 安裝 **`WinUSB`**。驅動一經裝妥會永久留存。
+- 驅動裝妥後，即使 Windows 沒裝 `fastboot.exe` / `adb`，`bootstrap.py --usb-only`、`tools/fetch_partition.py` 與 `tools/patch_nflasha10_preload.py` 全程皆走純 `pyusb`，直接通關。
 
 ## 坑 9：為何 SD 卡 `disable_hook` 攔不住早期重啟迴圈 ＋ 單塊 4 KiB 精準修復
 - 當 `nflasha10` 內的 `/etc/ld.so.preload` 觸發致命探針（例如 A6600 誤讀 A6400 `/dev/mem` ISP 實體位址導致約 7.5 秒硬體復位）時，早期啟動階段 `/mnt` 尚未掛載 SD 卡，因此 SD 卡根目錄的 `disable_hook` / `disable.txt` 無法生效、拔卡亦無效。

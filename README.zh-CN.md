@@ -94,14 +94,16 @@ flowchart LR
 | :---: |
 | <img src="docs/images/multi-15pin-purple-wiring.png" alt="Sony Multi 15-pin 紫色单排排针板 2 线开漏接线图（A5-GND 与 7 号接 Pico Pin 38 与 Pin 34）" width="780"> |
 
-3. **45 秒换线 ＋ 5 秒静待进 `stage2` 保活**（Windows 请先以管理员打开 Zadig 待命）：
+3. **45 秒换线 ＋ Windows 手动打开 Zadig 连接 Fastboot ＋ 5 秒静待进 `stage2` 保活**：
+   > [!IMPORTANT]
+   > **Windows 用户必读**：相机进入 Fastboot 换插 Micro-USB 后，**必须手动以管理员身份打开 [Zadig](https://zadig.akeo.ie/)**（`Options → List All Devices` → 选中 **`18D1:4EE0` / `ZVE10-fastboot`**，**绝不要选 Pico `2E8A:000A`** → 安装 **`WinUSB`**），否则 Windows 与 `pyusb` 无法枚举出相机 Fastboot 设备！建议发波前先手动打开 Zadig 待命（管理权限窗口 AI 无法代点）。
    ```bash
    sudo python3 -u vendor/toolkit_fastboot/pico/inject_payload.py \
      --port /dev/ttyACM0 --file vendor/toolkit_fastboot/prebuilt/stage1.bin \
      --duration 45 --record-gap 0.002 --no-reset
    # 看到 group 1 -> 拨相机 ON -> 红灯 2 秒一闪后【保持小板插着数满 45 秒】
-   # 满 45 秒 -> 拔小板换插数据线（必要时相机端拔下等 2 秒重插）-> Windows 用 Zadig 给 18D1:4EE0 装 WinUSB
-   # 枚举后【静等 5 秒】立即加载 stage2 保活（解除 4 分钟自动重启）：
+   # 满 45 秒 -> 拔小板换插数据线（必要时相机端拔下等 2 秒重插）-> Windows 手动在 Zadig 给 18D1:4EE0 装 WinUSB
+   # 枚举并装好驱动后【静等 5 秒】立即加载 stage2 保活（解除 4 分钟自动重启）：
    sudo python3 vendor/toolkit_fastboot/host/bootstrap.py \
      --file vendor/toolkit_fastboot/prebuilt/stage2-flash.bin --usb-only
    ```

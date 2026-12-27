@@ -99,14 +99,16 @@ flowchart LR
 | :---: |
 | <img src="docs/images/multi-15pin-purple-wiring.png" alt="Purple single-row Sony Multi 15-pin 2-wire open-drain wiring diagram (A5-GND to Pico Pin 38 and Pin 7 to Pico Pin 34)" width="780"> |
 
-3. **Enter `ZVE10-fastboot` (45 s + 5 s Timing) & Load `stage2` Keepalive**:
+3. **Enter `ZVE10-fastboot` (45 s + Manual Zadig on Windows + 5 s Timing) & Load `stage2` Keepalive**:
+   > [!IMPORTANT]
+   > **Windows Users (Critical)**: After entering Fastboot and swapping to Micro-USB, you **must manually open [Zadig](https://zadig.akeo.ie/) as Administrator** (`Options → List All Devices` → select **`18D1:4EE0` / `ZVE10-fastboot`** — **NEVER Pico `2E8A:000A`** — and install **`WinUSB`**), otherwise Windows / `pyusb` will **not** enumerate the Fastboot device! Open Zadig beforehand so you don't lose the 4-minute `stage1` window (elevated UAC windows cannot be clicked by AI agents).
    ```bash
    sudo python3 -u vendor/toolkit_fastboot/pico/inject_payload.py \
      --port /dev/ttyACM0 --file vendor/toolkit_fastboot/prebuilt/stage1.bin \
      --duration 45 --record-gap 0.002 --no-reset
    # Switch camera ON -> wait a FULL 45 s once red LED blinks every 2 s ->
    # unplug Multi & plug known-good data Micro-USB (replug camera end 2s if needed) ->
-   # Windows: bind 18D1:4EE0 to WinUSB in Zadig -> wait 5 s after enumeration:
+   # Windows: manually open Zadig (Admin), bind 18D1:4EE0 to WinUSB -> wait 5 s:
    sudo python3 vendor/toolkit_fastboot/host/bootstrap.py \
      --file vendor/toolkit_fastboot/prebuilt/stage2-flash.bin --usb-only
    ```
