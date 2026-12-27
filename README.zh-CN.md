@@ -90,6 +90,10 @@ flowchart LR
 | :---: | :---: |
 | <img src="docs/images/multi-15pin-solder-2-7.jpg" alt="Multi 15-pin 焊盘 2 与 7 实物焊接" width="380"> | <img src="docs/images/pico-h-wiring-gnd-gp28.jpg" alt="Pico H 背面 GND 与 GP28_A2 接线" width="380"> |
 
+| 紫色单排排针板接线图（`A5-GND` + `7 号` · A6600 / A6400 实机验证） |
+| :---: |
+| <img src="docs/images/multi-15pin-purple-wiring.png" alt="Sony Multi 15-pin 紫色单排排针板 2 线开漏接线图（A5-GND 与 7 号接 Pico Pin 38 与 Pin 34）" width="780"> |
+
 3. **45 秒换线 ＋ 5 秒静待进 `stage2` 保活**（Windows 请先以管理员打开 Zadig 待命）：
    ```bash
    sudo python3 -u vendor/toolkit_fastboot/pico/inject_payload.py \

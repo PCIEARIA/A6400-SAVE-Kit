@@ -36,6 +36,10 @@
 | :---: | :---: |
 | <img src="images/multi-15pin-solder-2-7.jpg" alt="Multi 15-pin 實物焊接" width="380"> | <img src="images/pico-h-wiring-gnd-gp28.jpg" alt="Pico H 實物接線" width="380"> |
 
+| 紫色單排排針測試板接線圖（`A5-GND` + `7 號` · A6600 / A6400 實機驗證） |
+| :---: |
+| <img src="images/multi-15pin-purple-wiring.png" alt="Sony Multi 15-pin 紫色單排排針板 2 線開漏接線圖" width="780"> |
+
 > [!WARNING]
 > **紫色單排 15-pin 測試板重大踩坑提醒（2026-12-26 A6600 實機驗證）**：
 > - 在市售紫色單排排針測試板上，**`2` 號排針往往不是可用的公共地**（實機連試 7 輪 `2 + 7` 全無反應），必須斷電改接板載明確標註之 **`A5-GND` 排針（黑線）＋ `7` 號排針（橙線）**，改線後連續兩輪皆一次進入每 2 秒慢閃！

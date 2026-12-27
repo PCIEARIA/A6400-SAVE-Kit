@@ -117,6 +117,10 @@ python3 tools/preflight_check.py
 | :---: | :---: |
 | <img src="docs/images/multi-15pin-solder-2-7.jpg" alt="Multi 15-pin 焊盤 2 與 7 實物焊接微距照" width="380"> | <img src="docs/images/pico-h-wiring-gnd-gp28.jpg" alt="Raspberry Pi Pico H 背面 Pin 38 GND 與 Pin 34 GP28_A2 實物接線" width="380"> |
 
+| 紫色單排排針板接線圖（`A5-GND` + `7 號` · A6600 / A6400 實機驗證） |
+| :---: |
+| <img src="docs/images/multi-15pin-purple-wiring.png" alt="Sony Multi 15-pin 紫色單排排針板 2 線開漏接線圖（A5-GND 與 7 號接 Pico Pin 38 與 Pin 34）" width="780"> |
+
 ### 第 3 步：發波注入 ＋ 45 秒換線 ＋ 5 秒靜待進 `stage2` 保活
 1. 相機裝電池、開關保持 **`OFF`**、插緊 Multi 小板；Windows 用戶請**先以管理員打開 Zadig 待命**。
 2. 啟動開漏發波：
