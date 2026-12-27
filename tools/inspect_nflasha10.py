@@ -84,13 +84,25 @@ def inspect_image(path: str) -> int:
         extra = f" (8.3={short})" if disp != short else ""
         print(f"  - {disp}{extra}: {tag}")
 
+    active_preload = [
+        disp for disp, short, is_dir, _ in entries
+        if not is_dir and (
+            disp.lower() in ("ld.so.preload", "ld.so.preloa")
+            or short.upper() in ("LD.SO.PRELOA", "LDSO~1.PRE")
+        )
+    ]
     has_font = (b"MYingHeiC" in data) or (b"MYINGH" in data)
-    has_preload_marker = (b"ld.so.preload" in data) or (b"PRELOA" in data)
-    has_autoexec = b"a6400-autoexec" in data
+    has_preload_raw = (b"ld.so.preload" in data) or (b"PRELOA" in data)
+    has_autoexec_active = any(
+        (not is_dir) and disp.lower() == "a6400-autoexec.so"
+        for disp, _short, is_dir, _ in entries
+    )
     print("Health checks:")
     print(f"  Stock Traditional Chinese font (MYingHeiC) present : {has_font}")
-    print(f"  ld.so.preload / 8.3 PRELOA marker present          : {has_preload_marker}")
-    print(f"  a6400-autoexec.so marker present                   : {has_autoexec}")
+    print(f"  Active /ld.so.preload FAT entry (BOOT HOOK ACTIVE) : {bool(active_preload)}"
+          + (f" ({', '.join(active_preload)})" if active_preload else ""))
+    print(f"  Active a6400-autoexec.so FAT entry                 : {has_autoexec_active}")
+    print(f"  Raw preload string anywhere on disk (backups/logs) : {has_preload_raw}")
     return 0
 
 

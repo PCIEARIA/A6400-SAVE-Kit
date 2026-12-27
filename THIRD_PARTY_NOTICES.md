@@ -20,3 +20,4 @@ This repository contains **ZERO** Sony proprietary firmware, eMMC dumps, fonts, 
 
 4. **Community Hardware Rescue Experience**
    - A6400 Multi 15-pin 2-wire electrical verification protocol, 45-second VBUS handoff timing, 5-second bulk endpoint grace wait, and FAT12 8.3 (`ld.so.preloa`) findings verified on real Sony ILCE-6400 FW 2.00 cameras by community testers and `PCIEARIA`.
+   - Real-hardware **Sony ILCE-6600 (A6600)** unbrick verification (`8.25 MB/s` `nflasha10` readback, purple single-row breakout `A5-GND + Pin 7` wiring, Windows pure-`pyusb` 4 KiB surgical `/ld.so.preload` sparse recovery) contributed by **Zikang (子康)**.

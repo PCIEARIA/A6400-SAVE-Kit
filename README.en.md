@@ -2,12 +2,12 @@
 
 # A6400-SAVE-Kit
 
-### Solderless-Body BootROM Fastboot Rescue & `nflasha10` Backup Kit for Sony α6400 / α6100 (CXD90045)
+### Solderless-Body BootROM Fastboot Rescue & `nflasha10` Backup Kit for Sony α6400 / α6600 / α6100 (CXD90045)
 
 <p>
-  <img src="https://img.shields.io/badge/Target-ILCE--6400%20%2F%20ILCE--6100%20(CXD90045)-0ea5e9?style=flat-square" alt="Target" />
+  <img src="https://img.shields.io/badge/Target-ILCE--6400%20%2F%206600%20%2F%206100%20(CXD90045)-0ea5e9?style=flat-square" alt="Target" />
   <img src="https://img.shields.io/badge/Hardware-RP2040%20Pico%20%2B%20Multi%2015--pin%20(2--Wire)-10b981?style=flat-square" alt="Hardware" />
-  <img src="https://img.shields.io/badge/Verified-Real%20A6400%20Hardware%208.13%20MB%2Fs-f97316?style=flat-square" alt="Verified" />
+  <img src="https://img.shields.io/badge/Verified-A6400%20%26%20A6600%20Unbrick%208.25%20MB%2Fs-f97316?style=flat-square" alt="Verified" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6366f1?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -42,7 +42,7 @@
 | Host OS | A6400 Fastboot Status | Notes |
 | --- | --- | --- |
 | **Native Linux / Raspberry Pi / Orange Pi** | **★ Recommended (`0.001 s` response)** | Zero drivers required; Orange Pi 3B fetched 12 MiB `nflasha10` at **`8.13 MB/s` (1.48 s)** |
-| **Windows 10/11 + Zadig WinUSB** | **Hardware Verified** | Bind `18D1:4EE0` to **WinUSB** via [Zadig](https://zadig.akeo.ie/) |
+| **Windows 10/11 + Zadig WinUSB** | **A6400 & A6600 Unbrick Verified** | Bind `18D1:4EE0` to **WinUSB** via [Zadig](https://zadig.akeo.ie/); pure `pyusb` tools need **no `fastboot.exe`** (`8.25 MB/s` verified on A6600) |
 | **macOS 27 (Apple Silicon)** | **Not Recommended for Fastboot** | Fine for flashing Pico `.uf2`, but stock `stage1.bin` hits a 20 s EP0 timeout (`active config=0` / `0xe00002d8`) on macOS 27; use Linux/SBC or Windows for Fastboot |
 
 ---
@@ -56,9 +56,9 @@
    # Expect: "firmware": "zve10_uart_od 15", "push_pull_build": 0
    ```
 2. **Wire Minimal 2-Wire Multi 15-pin Cable** (see [`docs/HARDWARE_WIRING.md`](docs/HARDWARE_WIRING.md)):
-   - Multi 15-pin **Pad `2` (`GND`)** ↔ Pico **Pin 38 (`GND`)**
-   - Multi 15-pin **Pad `7` (`BOOT_IN`)** ↔ Pico **Pin 34 (`GP28_A2`)**
-   - With camera battery **removed**, verify Pad `2` ↔ Multi plug metal shell is `0 Ω` and Pad `7` ↔ Pad `2` is high-Z (never `~50 Ω`).
+   - **Green dual-sided PCB**: **Pad `2` (`GND`)** ↔ Pico **Pin 38 (`GND`)**; **Pad `7` (`BOOT_IN`)** ↔ Pico **Pin 34 (`GP28_A2`)**
+   - **Purple single-row header board (`1..10, A1..A5`)**: Pad `2` is NOT a usable GND — wire **`A5-GND`** ↔ Pico **Pin 38 (`GND`)** and **Pin `7` (`BOOT_IN`)** ↔ Pico **Pin 34 (`GP28_A2`)**
+   - With camera battery **removed**, verify your chosen `GND` pad ↔ Multi plug metal shell is `0 Ω` and Pin `7` ↔ `GND` is high-Z (never touch power pins `1 / 5 / 9 / 10`).
 
 | Multi 15-pin Solder Macro (Pads `2` & `7` only) | Pico H Back Pinout (Red `GND` Pin 38 · Blue `GP28_A2` Pin 34) |
 | :---: | :---: |
@@ -81,9 +81,11 @@
    sudo python3 tools/fetch_partition.py --partition nflasha10 --out nflasha10_stock.bin
    python3 tools/inspect_nflasha10.py nflasha10_stock.bin
    ```
+5. **(Boot-loop rescue only) Surgical 4 KiB `/ld.so.preload` Removal**: Generate and verify the minimal offline sparse patch (`4,136 B`, typically 4 bytes changed) via `python3 tools/patch_nflasha10_preload.py nflasha10_backup.bin`, then write only `nflasha10` with `--flash-nflasha10 --confirm-same-camera` (pure `pyusb`, no `fastboot.exe`) and immediately double-readback verify with `tools/fetch_partition.py`.
 
 ## Acknowledgements
 
 - **Special thanks to Alex Scapillati** ([`zv-e10-toolkit#6`](https://github.com/dino2048/zv-e10-toolkit/issues/6)) for generously sharing his complete **Sony ILCE-6100** bench unbrick notes and wiring photos—including the clean **2-wire open-drain Raspberry Pi Pico (`GP28` Pin 34 + `GND` Pin 38)** setup, the reversed `1–10` Multi breakout silkscreen numbering (`Pad 2 = GND`, `Pad 7 = BOOT_IN`, never touch `Pad 1 = XPWR_ON`), the `A1–A5` recessed USB contact caveat favoring a standard Micro-USB cable swap, the 2-second camera-end Micro-USB replug `VBUS` trick, out-of-the-box `stage1.bin` / `stage2-flash.bin` verification, and the critical `nflasha5` (`WBI1`) / `/usr/sdmnt` block-layout lesson.
+- **Special thanks to Zikang (子康)** for real-hardware **Sony ILCE-6600 (A6600)** full unbrick verification (`8.25 MB/s`), uncovering the purple single-row Multi breakout **`A5-GND` + Pin `7`** wiring requirement, and inspiring the pure-`pyusb` 4 KiB surgical `/ld.so.preload` patcher.
 
 See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for upstream MIT attributions (`dino2048/zv-e10-toolkit`, `nolan2628/ZVE10-Astra-Public`).

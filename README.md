@@ -2,12 +2,12 @@
 
 # A6400-SAVE-Kit
 
-### Sony α6400 / α6100（CXD90045）免拆機 BootROM Fastboot 救磚與 `nflasha10` 備份工具組
+### Sony α6400 / α6600 / α6100（CXD90045）免拆機 BootROM Fastboot 救磚與 `nflasha10` 備份工具組
 
 <p>
-  <img src="https://img.shields.io/badge/Target-ILCE--6400%20%2F%20ILCE--6100%20(CXD90045)-0ea5e9?style=flat-square" alt="Target" />
+  <img src="https://img.shields.io/badge/Target-ILCE--6400%20%2F%206600%20%2F%206100%20(CXD90045)-0ea5e9?style=flat-square" alt="Target" />
   <img src="https://img.shields.io/badge/Hardware-RP2040%20Pico%20%2B%20Multi%2015--pin%20(2--Wire)-10b981?style=flat-square" alt="Hardware" />
-  <img src="https://img.shields.io/badge/Verified-Real%20A6400%20Hardware%208.13%20MB%2Fs-f97316?style=flat-square" alt="Verified" />
+  <img src="https://img.shields.io/badge/Verified-A6400%20%26%20A6600%20Unbrick%208.25%20MB%2Fs-f97316?style=flat-square" alt="Verified" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6366f1?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -45,7 +45,7 @@
 - 實機驗證的 **極簡 2 線開漏接法**（不碰 `GP27`、`3V3`、`5V`）與**斷電萬用表防燒裁決表**
 - 編譯好並經實機自檢的 **開漏版 Pico 固件**（`firmware/zve10_pico_od_reset.ino.uf2`，`zve10_uart_od 15`）
 - 實機驗證的 **A6400 45 秒換線 ＋ 5 秒靜待黃金時序**
-- 跨平台純唯讀 **雙採 SHA-256 備份工具**（`tools/fetch_partition.py`，解決 Ubuntu 舊版 `fastboot 28.0.2` 無 `fetch` 指令的問題）與 **FAT12 體檢工具**（`tools/inspect_nflasha10.py`）
+- 跨平台純唯讀 **雙採 SHA-256 備份工具**（`tools/fetch_partition.py`，純 `pyusb`，解決舊版 `fastboot` 無 `fetch` 或 Windows 無 `fastboot.exe` 問題）、**FAT12 活動目錄體檢工具**（`tools/inspect_nflasha10.py`）與 **4 KiB 單塊外科清除 `/ld.so.preload` 補丁工具**（`tools/patch_nflasha10_preload.py`，已在真實 A6600 救磚中驗證 100% 比特復現）
 
 ---
 
@@ -54,7 +54,7 @@
 | 主機環境 | A6400 Fastboot 實測狀態 | 說明 |
 | --- | --- | --- |
 | **原生 Linux / 樹莓派 / Orange Pi** | **★ 最佳推薦（實測 0.001 s 通關）** | 免裝驅動、零干擾，實測 Orange Pi 3B 讀取 `nflasha10` 達 **`8.13 MB/s`（1.48 s/次）** |
-| **Windows 10 / 11 ＋ Zadig WinUSB** | **實機驗證通過** | 需用 [Zadig](https://zadig.akeo.ie/) 對 `18D1:4EE0` 安裝 **WinUSB** 驅動 |
+| **Windows 10 / 11 ＋ Zadig WinUSB** | **A6400 / A6600 實機救磚通關** | 需用 [Zadig](https://zadig.akeo.ie/) 對 `18D1:4EE0` 安裝 **WinUSB** 驅動；本工具組全程純 `pyusb`（**免裝 `fastboot.exe`**），實測 A6600 達 **`8.25 MB/s`** |
 | **macOS 27（Apple Silicon）** | **不建議用於 Fastboot** | 可用來刷 Pico `.uf2`，但原版 `stage1.bin` 在 macOS 27 會於 `Device Descriptor` 後卡死 20 秒超時（`active config=0` / `0xe00002d8`）；建議 Fastboot 階段改用 Linux / SBC 或 Windows |
 
 ---
@@ -71,10 +71,10 @@
   必須看到 `"firmware": "zve10_uart_od 15"` 與 **`"push_pull_build": 0`**。
 
 ### 第 2 步：極簡 2 線焊接 ＋ 萬用表防燒裁決
-詳見 [`docs/HARDWARE_WIRING.md`](docs/HARDWARE_WIRING.md)。在 Multi 15-pin 印有 `9 8 7 6 5 4 3 2` 那一面：
-- **小板 `2` 號焊盤（`GND`）** ↔ **Pico `Pin 38 (GND)`**
-- **小板 `7` 號焊盤（`BOOT_IN`）** ↔ **Pico `Pin 34 (GP28_A2)`**
-- **⚠️ 嚴禁接錯**：上機前務必**拔掉相機電池**，用萬用表確認 `2` 號對 **Multi 插頭金屬外殼** 為 `0 Ω` 長響、`7` 號對 `2` 號為高阻（`kΩ`～`MΩ` 級），徹底避開 `5` 號（`~50 Ω` 電源腳 `MULTI_DC`）！
+詳見 [`docs/HARDWARE_WIRING.md`](docs/HARDWARE_WIRING.md)。依小板類型接線（**紫板與綠板 GND 腳位不同，必讀！**）：
+- **綠色雙面小板（`9..2` 面）**：小板 **`2` 號焊盤（`GND`）** ↔ Pico `Pin 38 (GND)`；**`7` 號焊盤（`BOOT_IN`）** ↔ Pico `Pin 34 (GP28_A2)`
+- **紫色單排排針板（正序 `1..10, A1..A5`）**：實測 `2` 號非可用地，請改接板載 **`A5-GND` 排針** ↔ Pico `Pin 38 (GND)`；**`7` 號排針（`BOOT_IN`）** ↔ Pico `Pin 34 (GP28_A2)`
+- **⚠️ 嚴禁接錯**：上機前務必**拔掉相機電池**，用萬用表確認所接 GND 腳對 **Multi 插頭金屬外殼** 為 `0 Ω` 長響、`7` 號對 GND 為高阻（`kΩ`～`MΩ` 級），徹底避開 `1 / 5 / 9 / 10` 等電源腳！
 
 | Multi 15-pin 實物焊接（僅焊 `2` 與 `7`） | Pico H 背面接線（紅 `GND` Pin 38 · 藍 `GP28_A2` Pin 34） |
 | :---: | :---: |
@@ -110,10 +110,22 @@ sudo python3 vendor/toolkit_fastboot/host/bootstrap.py \
 # 2. 兩次完整讀取 12 MiB nflasha10 並自動比對 SHA-256 100% 一致
 sudo python3 tools/fetch_partition.py --partition nflasha10 --out nflasha10_stock.bin
 
-# 3. 唯讀 FAT12 體檢（檢查原廠字型與 preload 狀態）
+# 3. 唯讀 FAT12 體檢（檢查原廠字型與活動 /ld.so.preload 狀態）
 python3 tools/inspect_nflasha10.py nflasha10_stock.bin
 ```
 完成後直接拔線、拔相機電池 5 秒即可正常開機（全程零寫入 eMMC）。
+
+### 第 5 步（僅限 `ld.so.preload` 循環重啟救磚）：4 KiB 外科精準清除
+```bash
+# 1. 離線生成只改動活動 /ld.so.preload（典型僅 4 位元組、稀疏檔 4,136 B）之補丁並複驗
+python3 tools/patch_nflasha10_preload.py nflasha10_stock.bin
+
+# 2. 人工核對位元組差異無誤後，純 pyusb 僅寫入 nflasha10 首 4 KiB 補丁（免 fastboot.exe）
+sudo python3 tools/patch_nflasha10_preload.py nflasha10_stock.bin --flash-nflasha10 --confirm-same-camera
+
+# 3. 立即整分區雙遍回讀，確認 SHA-256 與離線修復副本 100% 一致再拔電池重啟
+sudo python3 tools/fetch_partition.py --partition nflasha10 --out nflasha10_after_write.bin
+```
 
 ---
 
@@ -121,5 +133,6 @@ python3 tools/inspect_nflasha10.py nflasha10_stock.bin
 
 - 本專案底層 BootROM Fastboot 引擎（`vendor/toolkit_fastboot/`）源自 [`dino2048/zv-e10-toolkit`](https://github.com/dino2048/zv-e10-toolkit)（MIT）並參考 [`nolan2628/ZVE10-Astra-Public`](https://github.com/nolan2628/ZVE10-Astra-Public)（MIT），詳見 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 - **特別致謝 Alex Scapillati**（[`zv-e10-toolkit#6`](https://github.com/dino2048/zv-e10-toolkit/issues/6)）：感謝他無私分享其 **Sony ILCE-6100** 實機救磚的完整工作台筆記與接線實拍——包含 **極簡 2 線開漏 Raspberry Pi Pico（`GP28` Pin 34 + `GND` Pin 38）** 方案、Multi 15-pin 轉接板 `1–10` 焊盤反序（`2 = GND`、`7 = BOOT_IN`、避開 `1 = XPWR_ON`）、`A1–A5` 凹槽接觸不良因而改用 Micro-USB 換線的關鍵建議、相機端拔插 Micro-USB 等 2 秒觸發 `VBUS` 枚舉技巧、`stage1.bin` / `stage2-flash.bin` 開箱直通驗證，以及 `nflasha5`（`WBI1`）與 `/usr/sdmnt` 磁區對齊的寶貴經驗，直接奠定了本工具組的 2 線硬體設計。
+- **特別致謝 子康（Zikang）**：實機驗證 **Sony α6600（`ILCE-6600`）** 完整救磚鏈路（`8.25 MB/s`）、踩雷定位市售紫色單排 15-pin 板需改接 **`A5-GND` + `7 號`**（而非 `Pad 2`）並促成純 `pyusb` 4 KiB 單塊外科清除 `/ld.so.preload` 補丁工具。
 - 感謝社群前輩於真機 A6400 救磚過程中驗證出 45 秒 VBUS 繞過、5 秒 Bulk 靜待與 FAT12 8.3 `ld.so.preloa` 等關鍵細節。
 - 本專案以 **MIT License** 開源（見 [`LICENSE`](LICENSE)）。

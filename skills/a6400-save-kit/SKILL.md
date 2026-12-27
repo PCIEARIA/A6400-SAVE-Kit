@@ -1,13 +1,13 @@
 ---
 name: a6400-save-kit
-description: Safely guide a Sony ILCE-6400 / ILCE-6100 (CXD90045) owner through hardware BootROM Fastboot rescue setup using a Raspberry Pi Pico (RP2040 open-drain), Sony Multi 15-pin 2-wire cable, and Linux/SBC or Windows host. Use when wiring Pico, flashing open-drain UF2, entering ZVE10-fastboot, backing up nflasha10, or recovering a bricked nflasha10 partition.
+description: Safely guide a Sony ILCE-6400 / ILCE-6600 / ILCE-6100 (CXD90045) owner through hardware BootROM Fastboot rescue setup using a Raspberry Pi Pico (RP2040 open-drain), Sony Multi 15-pin 2-wire cable, and Linux/SBC or Windows host. Use when wiring Pico, flashing open-drain UF2, entering ZVE10-fastboot, backing up nflasha10, or surgically recovering a bricked nflasha10 partition.
 ---
 
 # A6400-SAVE-Kit — Hardware BootROM Fastboot Rescue Skill
 
 > **Cross-Agent Skill** (Claude Code · Antigravity · Cursor · Codex · Hermes · OpenClaw)  
 > Repo: https://github.com/PCIEARIA/A6400-SAVE-Kit  
-> Hardware-verified on Sony `ILCE-6400` (FW 2.00) with **Raspberry Pi Pico H (RP2040)** + **Sony Multi 15-pin 2-wire breakout** + **Linux SBC (Orange Pi 3B)** / **Windows + Zadig WinUSB**.
+> Hardware-verified on Sony `ILCE-6400` (FW 2.00) & **`ILCE-6600` (A6600, full unbrick verified)** with **Raspberry Pi Pico / Pico H (RP2040)** + **Sony Multi 15-pin 2-wire breakout** + **Linux SBC (Orange Pi 3B)** / **Windows 10/11 + Zadig WinUSB (pure pyusb, no `fastboot.exe` required)**.
 
 ---
 
@@ -46,19 +46,26 @@ description: Safely guide a Sony ILCE-6400 / ILCE-6100 (CXD90045) owner through 
 
 ## Step 2 — Multi 15-pin Minimal 2-Wire Pinout & Multimeter Gate
 
-On standard Sony Multi 15-pin male PCB (`9 8 7 6 5 4 3 2` silkscreen side):
-- **Pad `2` (`GND`)** ↔ **Pico Pin 38 (`GND`)**
-- **Pad `7` (`BOOT_IN / UART_RX`)** ↔ **Pico Pin 34 (`GP28_A2`)**
-- Leave ALL other pins disconnected (`GP27`, `GP29`, `3V3`, `VSYS`, `VBUS` untouched).
+Breakout boards vary by vendor — **always confirm GND continuity with a multimeter (power off, battery removed)** before connecting Pico:
+- **Green dual-sided PCB (`9 8 7 6 5 4 3 2` / `1 A5..A1 10`)**:
+  - **Pad `2` (`GND`)** ↔ **Pico Pin 38 (`GND`)**
+  - **Pad `7` (`BOOT_IN / UART_RX`)** ↔ **Pico Pin 34 (`GP28_A2`)**
+- **Purple single-row header board (`1 2 3 4 5 6 7 8 9 10 A1 A2 A3 A4 A5`, real A6600 rescue verified)**:
+  - **Pin `A5` (`A5-GND`, labeled ground)** ↔ **Pico Pin 38 (`GND`)** — do NOT assume Pad `2` is a usable GND on this board!
+  - **Pin `7` (`BOOT_IN / UART_RX`, forward order `1..10`)** ↔ **Pico Pin 34 (`GP28_A2`)** — NEVER touch power pins `1 / 5 / 9 / 10`.
+- Leave ALL other pins disconnected (`GP27`, `GP29`, `3V3`, `VSYS`, `VBUS` untouched). On **A6600**, the **top** port is Multi (lower is HDMI).
+- **Pico `0x0a` diagnostic boundary**: `0x0a` can test wire continuity / 50 Hz floating noise, but Pico's 3.3 V GPIO cannot reliably distinguish the camera's weak 1.8 V pull-up. Never infer reversed pin order from `0x0a` alone; rely on multimeter continuity + real wave injection.
 
 Before connecting to Pico, **remove camera battery**, plug Multi breakout into camera, and confirm:
-1. Pad `2` ↔ Multi plug metal shell = **`0 Ω`** (continuity beep).
-2. Pad `2` wire ↔ Pad `2` solder, Pad `7` wire ↔ Pad `7` solder = both **`0 Ω`**.
-3. Pad `7` wire ↔ Pad `2` wire = **high impedance** (`~10 kΩ` or `MΩ` range — NEVER `0 Ω` or `~50 Ω`!).
+1. Chosen `GND` pad (`2` or `A5`) ↔ Multi plug metal shell = **`0 Ω`** (continuity beep).
+2. `GND` wire ↔ `GND` solder, `7` wire ↔ `7` solder = both **`0 Ω`**.
+3. `7` wire ↔ `GND` wire = **high impedance** (`~10 kΩ` or `MΩ` range — NEVER `0 Ω` or `~50 Ω`!).
 
 ---
 
-## Step 3 — Enter `ZVE10-fastboot` (A6400 45s + 5s Golden Timing)
+## Step 3 — Enter `ZVE10-fastboot` (A6400 / A6600 45s + 5s Golden Timing)
+
+- **Windows tip**: Open **Zadig** as Administrator *before* injecting so you don't lose the ~4-minute `stage1` window while installing **WinUSB** on `18D1:4EE0` (NEVER select Pico `2E8A:000A`!). Note that `bootstrap.py --usb-only`, `tools/fetch_partition.py`, and `tools/patch_nflasha10_preload.py` all use pure `pyusb` and do **not** require `fastboot.exe`.
 
 1. Insert battery into A6400, keep power switch **OFF**, plug in Multi 15-pin cable, connect Pico to Linux/Windows host.
 2. Start BootROM wave (`--no-reset`):
@@ -93,8 +100,31 @@ sudo fastboot oem partition
 # 3. Double-fetch 12 MiB nflasha10 & verify bit-exact SHA-256
 sudo python3 tools/fetch_partition.py --partition nflasha10 --out nflasha10_backup.bin
 
-# 4. Inspect FAT12 health (read-only)
+# 4. Inspect FAT12 health (read-only; check "Active /ld.so.preload FAT entry")
 python3 tools/inspect_nflasha10.py nflasha10_backup.bin
 ```
 
 To exit cleanly without modifying eMMC: unplug USB and pull the camera battery for 5 seconds.
+
+---
+
+## Step 5 — Surgical `/ld.so.preload` Removal (Only for Bricked `nflasha10`, Explicit User Authorization Required)
+
+If `inspect_nflasha10.py` confirms `Active /ld.so.preload FAT entry (BOOT HOOK ACTIVE): True` on a boot-looping camera:
+
+1. **Generate and verify the offline 4 KiB metadata patch first (zero USB/eMMC writes)**:
+   ```bash
+   python3 tools/patch_nflasha10_preload.py nflasha10_backup.bin
+   ```
+   Confirm the output shows ONLY the `/ld.so.preload` LFN + 8.3 directory entries (`0xE5`) and its FAT12 cluster(s) changed (typically **4 bytes** inside 4 KiB block 0, sparse patch `4,136 B`) and `inspect_nflasha10.py nflasha10_backup_remove_preload.bin` reports `Active /ld.so.preload FAT entry: False`.
+2. **Ask the user for explicit confirmation** citing the exact backup SHA-256, fixed SHA-256, sparse patch SHA-256, and byte diff list.
+3. **Write ONLY the sparse metadata block(s) to `nflasha10` (pure `pyusb`, hard-coded target `nflasha10`, never touches `nflasha5`/`nflasha15`)**:
+   ```bash
+   sudo python3 tools/patch_nflasha10_preload.py nflasha10_backup.bin \
+     --flash-nflasha10 --confirm-same-camera
+   ```
+4. **Mandatory post-write double-readback verification (before pulling battery)**:
+   ```bash
+   sudo python3 tools/fetch_partition.py --partition nflasha10 --out nflasha10_after_write.bin
+   ```
+   Assert `nflasha10_after_write.bin` SHA-256 == `nflasha10_backup_remove_preload.bin` SHA-256 (`DOUBLE_READ_MATCH_OK`). Only then unplug USB, remove the battery for 5–10 s to clear SRAM, reinsert battery, and power ON.

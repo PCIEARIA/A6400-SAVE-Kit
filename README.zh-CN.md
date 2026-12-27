@@ -2,12 +2,12 @@
 
 # A6400-SAVE-Kit
 
-### Sony α6400 / α6100（CXD90045）免拆机 BootROM Fastboot 救砖与 `nflasha10` 备份工具包
+### Sony α6400 / α6600 / α6100（CXD90045）免拆机 BootROM Fastboot 救砖与 `nflasha10` 备份工具包
 
 <p>
-  <img src="https://img.shields.io/badge/Target-ILCE--6400%20%2F%20ILCE--6100%20(CXD90045)-0ea5e9?style=flat-square" alt="Target" />
+  <img src="https://img.shields.io/badge/Target-ILCE--6400%20%2F%206600%20%2F%206100%20(CXD90045)-0ea5e9?style=flat-square" alt="Target" />
   <img src="https://img.shields.io/badge/Hardware-RP2040%20Pico%20%2B%20Multi%2015--pin%20(2--Wire)-10b981?style=flat-square" alt="Hardware" />
-  <img src="https://img.shields.io/badge/Verified-Real%20A6400%20Hardware%208.13%20MB%2Fs-f97316?style=flat-square" alt="Verified" />
+  <img src="https://img.shields.io/badge/Verified-A6400%20%26%20A6600%20Unbrick%208.25%20MB%2Fs-f97316?style=flat-square" alt="Verified" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-6366f1?style=flat-square" alt="MIT License" /></a>
 </p>
 
@@ -42,7 +42,7 @@
 | 主机环境 | A6400 Fastboot 实测结果 | 说明 |
 | --- | --- | --- |
 | **原生 Linux / 树莓派 / Orange Pi** | **★ 强烈推荐（0.001 s 通关）** | 零驱动，Orange Pi 3B 实测读取 `nflasha10` 达 **`8.13 MB/s`（1.48 s/次）** |
-| **Windows 10 / 11 ＋ Zadig WinUSB** | **实机验证通过** | 用 [Zadig](https://zadig.akeo.ie/) 为 `18D1:4EE0` 安装 **WinUSB** |
+| **Windows 10 / 11 ＋ Zadig WinUSB** | **A6400 / A6600 实机救砖通关** | 用 [Zadig](https://zadig.akeo.ie/) 为 `18D1:4EE0` 安装 **WinUSB**；全程纯 `pyusb`（**免装 `fastboot.exe`**），实测 A6600 达 **`8.25 MB/s`** |
 | **macOS 27（Apple Silicon）** | **不建议用于 Fastboot** | 可刷 Pico `.uf2`，但原版 `stage1.bin` 在 macOS 27 会出现 20 s EP0 超时（`active config=0` / `0xe00002d8`）；Fastboot 阶段请改用 Linux / SBC 或 Windows |
 
 ---
@@ -51,9 +51,9 @@
 
 1. **刷入开漏版 Pico 固件（先别接相机）**：按住 RP2040 Pico 的 **`BOOTSEL`** 插 USB，把 [`firmware/zve10_pico_od_reset.ino.uf2`](firmware/zve10_pico_od_reset.ino.uf2) 拷入 `RPI-RP2`，再用 `inspect_pico.py` 确认 `"firmware": "zve10_uart_od 15"` 且 `"push_pull_build": 0`。
 2. **极简 2 线焊接 ＋ 万用表防烧裁决**（详见 [`docs/HARDWARE_WIRING.md`](docs/HARDWARE_WIRING.md)）：
-   - Multi 15-pin 背面 **`2` 号（`GND`）** ↔ Pico **`Pin 38 (GND)`**
-   - Multi 15-pin 背面 **`7` 号（`BOOT_IN`）** ↔ Pico **`Pin 34 (GP28_A2)`**
-   - 拔掉相机电池确认 `2` 号对 **Multi 金属外壳** 为 `0 Ω`、`7` 号对 `2` 号为高阻（避开 `5` 号 `~50 Ω` 电源脚）。
+   - **绿色双面小板**：背面 **`2` 号（`GND`）** ↔ Pico `Pin 38 (GND)`；**`7` 号（`BOOT_IN`）** ↔ Pico `Pin 34 (GP28_A2)`
+   - **紫色单排排针板（正序 `1..10, A1..A5`）**：实测 `2` 号非可用地，请改接 **`A5-GND` 排针** ↔ Pico `Pin 38 (GND)`；**`7` 号排针（`BOOT_IN`）** ↔ Pico `Pin 34 (GP28_A2)`
+   - 拔掉相机电池确认所接 GND 脚对 **Multi 金属外壳** 为 `0 Ω`、`7` 号对 GND 为高阻（避开 `1 / 5 / 9 / 10` 等电源脚）。
 
 | Multi 15-pin 实物焊接（仅焊 `2` 与 `7`） | Pico H 背面接线（红 `GND` Pin 38 · 蓝 `GP28_A2` Pin 34） |
 | :---: | :---: |
@@ -76,9 +76,11 @@
    sudo python3 tools/fetch_partition.py --partition nflasha10 --out nflasha10_stock.bin
    python3 tools/inspect_nflasha10.py nflasha10_stock.bin
    ```
+5. **（仅限 `ld.so.preload` 软砖救机）外科 4 KiB 清除补丁**：使用 `python3 tools/patch_nflasha10_preload.py nflasha10_backup.bin` 离线仅删除活动 `/ld.so.preload`（典型仅改 4 字节、稀疏补丁 `4,136 B`），核对无误后再以 `--flash-nflasha10 --confirm-same-camera` 纯 `pyusb` 写回并用 `fetch_partition.py` 双遍回读校验。
 
 ## 特别致谢
 
 - **特别致谢 Alex Scapillati**（[`zv-e10-toolkit#6`](https://github.com/dino2048/zv-e10-toolkit/issues/6)）：感谢他慷慨分享 **Sony ILCE-6100** 实机救砖的完整工作台笔记与实拍——包括 **极简 2 线开漏 Raspberry Pi Pico（`GP28` Pin 34 + `GND` Pin 38）** 接法、Multi 15-pin 小板 `1–10` 焊盘反序提醒（`2 = GND`、`7 = BOOT_IN`、严禁触碰 `1 = XPWR_ON`）、`A1–A5` 接触不可靠改换标准 Micro-USB 数据线的实战建议、拔插 Micro-USB 等 2 秒触发 `VBUS` 枚举技巧，以及 `nflasha5`（`WBI1`）块布局与 `/usr/sdmnt` 的宝贵排雷经验。
+- **特别致谢 子康（Zikang）**：贡献 **Sony α6600（`ILCE-6600`）** 实机救砖全链路验证（`8.25 MB/s`）、定位紫色单排板需改接 **`A5-GND` + `7 号`**，并促成 4 KiB 纯 `pyusb` 外科清除 `/ld.so.preload` 补丁工具。
 
-详细接线、A6400 专属避坑与上游 MIT 致谢见 [`docs/HARDWARE_WIRING.md`](docs/HARDWARE_WIRING.md)、[`docs/A6400_PITFALLS.md`](docs/A6400_PITFALLS.md) 与 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
+详细接线、A6400 / A6600 实机避坑与上游 MIT 致谢见 [`docs/HARDWARE_WIRING.md`](docs/HARDWARE_WIRING.md)、[`docs/A6400_PITFALLS.md`](docs/A6400_PITFALLS.md) 与 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
